@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agenda de Estudos | Login</title>
+
+    <link rel="stylesheet" href="css/telainicial.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <section class="welcome-section">
+
+            <div class="logo">
+                <div class="logo-icon">📖</div>
+
+                <div>
+                    <h1>Agenda de <span>Estudos</span></h1>
+                    <p>Planeje • Organize • Conquiste</p>
+                </div>
+            </div>
+
+            <div class="welcome-content">
+
+                <div class="decoracao">✦</div>
+
+                <h2>
+                    Transforme seus estudos em grandes
+                    <span>conquistas!</span>
+                </h2>
+
+                <div class="underline"></div>
+
+                <p>
+                    Organize sua rotina, acompanhe seu progresso
+                    e alcance seus objetivos de forma simples e eficiente.
+                </p>
+
+            </div>
+
+            <div class="study-illustration">
+                <div class="book-stack">
+                    <span>📚</span>
+                    <span>⏰</span>
+                    <span>✏️</span>
+                </div>
+
+                <p>Seu futuro começa com organização!</p>
+            </div>
+
+            <div class="welcome-footer">
+                Organize. Estude. Conquiste. 💜
+            </div>
+
+        </section>
+
+
+        <section class="form-section">
+
+            <div class="login-card">
+
+                <div class="card-icon">🎓</div>
+
+                <h2>Bem-vindo de volta!</h2>
+
+                <p class="subtitle">
+                    Faça login para acessar sua agenda de estudos.
+                </p>
+
+                <form id="loginForm">
+
+                    <div class="input-group">
+                        <label for="email">E-mail</label>
+
+                        <div class="input-box">
+                            <span>✉</span>
+
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Seu e-mail"
+                                required
+                            >
+                        </div>
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="password">Senha</label>
+
+                        <div class="input-box">
+                            <span>🔒</span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Sua senha"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Mostrar senha"
+                            >
+                                👁
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <div class="form-options">
+
+                        <label class="remember">
+                            <input type="checkbox" id="remember">
+                            <span>Lembrar de mim</span>
+                        </label>
+
+                        <a href="#" id="forgotPassword">
+                            Esqueceu sua senha?
+                        </a>
+
+                    </div>
+
+
+                    <button type="submit" class="login-button">
+                        <span>Entrar</span>
+                        <span>→</span>
+                    </button>
+
+                    <div id="message" class="message" role="alert"></div>
+
+                </form>
+
+
+                <div class="separator">
+                    <span></span>
+                    <p>ou</p>
+                    <span></span>
+                </div>
+
+
+                <button type="button" class="google-button" id="googleButton">
+                    <strong>G</strong>
+                    Entrar com Google
+                </button>
+
+
+                <div class="register">
+                    <p>
+                        Não tem uma conta?
+                        <a href="#" id="registerLink">Cadastre-se</a>
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/telainicial.js"></script>
+
+</body>
+</html>

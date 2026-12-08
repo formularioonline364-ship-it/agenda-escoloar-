@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Agenda Escolar</title>
+
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- MENU LATERAL -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">📚</div>
+                <div>
+                    <h2>Agenda<span>Escolar</span></h2>
+                    <small>Organize seus estudos</small>
+                </div>
+            </div>
+
+            <div class="menu-title">MENU PRINCIPAL</div>
+
+            <nav class="menu">
+
+                <a href="#inicio" class="menu-link active">
+                    <span>⌂</span> Início
+                </a>
+
+                <a href="#materias" class="menu-link">
+                    <span>📖</span> Minhas matérias
+                </a>
+
+                <a href="#calendario" class="menu-link">
+                    <span>▦</span> Calendário
+                </a>
+
+                <a href="#tarefas" class="menu-link">
+                    <span>✓</span> Minhas tarefas
+                </a>
+
+                <a href="#cronograma" class="menu-link">
+                    <span>◷</span> Cronograma
+                </a>
+
+                <a href="#metas" class="menu-link">
+                    <span>🎯</span> Minhas metas
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="motivation">
+                    <span>✨</span>
+                    <h3>Você consegue!</h3>
+                    <p>Pequenos passos todos os dias levam a grandes conquistas.</p>
+                </div>
+
+                <a href="telainicial.html" class="logout">
+                    ↪ Sair da conta
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="main-content" id="inicio">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="date" id="currentDate"></p>
+                    <h1>Olá, estudante! 👋</h1>
+                    <p class="welcome-text">
+                        Vamos organizar seus estudos de hoje?
+                    </p>
+                </div>
+
+                <div class="profile">
+                    <div class="notification">♧</div>
+                    <div class="avatar">🎓</div>
+                    <div>
+                        <strong>Estudante</strong>
+                        <small>Minha agenda</small>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- INDICADORES -->
+            <section class="stats-grid">
+
+                <article class="stat-card purple">
+                    <div class="stat-top">
+                        <span>Tarefas de hoje</span>
+                        <span class="stat-icon">📝</span>
+                    </div>
+                    <h2 id="todayTasks">0</h2>
+                    <p>Atividades cadastradas</p>
+                </article>
+
+                <article class="stat-card blue">
+                    <div class="stat-top">
+                        <span>Matérias</span>
+                        <span class="stat-icon">📚</span>
+                    </div>
+                    <h2 id="subjectCount">4</h2>
+                    <p>Matérias para estudar</p>
+                </article>
+
+                <article class="stat-card pink">
+                    <div class="stat-top">
+                        <span>Horas estudadas</span>
+                        <span class="stat-icon">⏰</span>
+                    </div>
+                    <h2>12h</h2>
+                    <p>Exemplo de acompanhamento</p>
+                </article>
+
+                <article class="stat-card green">
+                    <div class="stat-top">
+                        <span>Progresso</span>
+                        <span class="stat-icon">🏆</span>
+                    </div>
+                    <h2 id="progressValue">0%</h2>
+                    <p>Das tarefas cadastradas</p>
+                </article>
+
+            </section>
+
+
+            <!-- CONTEÚDO EM DUAS COLUNAS -->
+            <section class="content-grid">
+
+                <!-- TAREFAS -->
+                <div class="panel tasks-panel" id="tarefas">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Minhas tarefas</h2>
+                            <p>Organize suas atividades</p>
+                        </div>
+
+                        <span class="panel-emoji">📋</span>
+                    </div>
+
+                    <form id="taskForm" class="task-form">
+
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="Digite uma nova tarefa..."
+                            required
+                        >
+
+                        <select id="taskSubject">
+                            <option value="Matemática">Matemática</option>
+                            <option value="Português">Português</option>
+                            <option value="História">História</option>
+                            <option value="Ciências">Ciências</option>
+                            <option value="Outros">Outros</option>
+                        </select>
+
+                        <button type="submit">+ Adicionar</button>
+
+                    </form>
+
+                    <div id="taskList" class="task-list"></div>
+
+                    <div class="task-summary">
+                        <span id="completedCount">0 concluídas</span>
+                        <span id="pendingCount">0 pendentes</span>
+                    </div>
+
+                </div>
+
+
+                <!-- AGENDA -->
+                <div class="panel agenda-panel" id="cronograma">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Rotina de estudos</h2>
+                            <p>Sugestão de horários</p>
+                        </div>
+
+                        <span class="panel-emoji">🕒</span>
+                    </div>
+
+                    <div class="schedule">
+
+                        <div class="schedule-item">
+                            <span class="schedule-time">08:00</span>
+                            <div class="schedule-info purple-line">
+                                <strong>Matemática</strong>
+                                <small>Revisão e exercícios</small>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <span class="schedule-time">10:00</span>
+                            <div class="schedule-info blue-line">
+                                <strong>Português</strong>
+                                <small>Leitura e interpretação</small>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <span class="schedule-time">14:00</span>
+                            <div class="schedule-info pink-line">
+                                <strong>História</strong>
+                                <small>Estudar conteúdo</small>
+                            </div>
+                        </div>
+
+                        <div class="schedule-item">
+                            <span class="schedule-time">16:00</span>
+                            <div class="schedule-info green-line">
+                                <strong>Ciências</strong>
+                                <small>Revisão geral</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MATÉRIAS -->
+                <div class="panel subjects-panel" id="materias">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Minhas matérias</h2>
+                            <p>Suas áreas de conhecimento</p>
+                        </div>
+                    </div>
+
+                    <div class="subjects-grid">
+
+                        <div class="subject-card subject-purple">
+                            <span>➗</span>
+                            <strong>Matemática</strong>
+                            <small>Exercícios e cálculos</small>
+                        </div>
+
+                        <div class="subject-card subject-blue">
+                            <span>📘</span>
+                            <strong>Português</strong>
+                            <small>Leitura e escrita</small>
+                        </div>
+
+                        <div class="subject-card subject-pink">
+                            <span>🏛️</span>
+                            <strong>História</strong>
+                            <small>Conhecendo o passado</small>
+                        </div>
+
+                        <div class="subject-card subject-green">
+                            <span>🔬</span>
+                            <strong>Ciências</strong>
+                            <small>Descobrindo o mundo</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- METAS -->
+                <div class="panel goals-panel" id="metas">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Minhas metas</h2>
+                            <p>Continue avançando!</p>
+                        </div>
+
+                        <span>🎯</span>
+                    </div>
+
+                    <div class="goal-item">
+                        <div>
+                            <strong>Concluir as tarefas</strong>
+                            <span>Organização diária</span>
+                        </div>
+                        <span>⭐</span>
+                    </div>
+
+                    <div class="goal-item">
+                        <div>
+                            <strong>Estudar todos os dias</strong>
+                            <span>Constância nos estudos</span>
+                        </div>
+                        <span>📚</span>
+                    </div>
+
+                    <div class="goal-item">
+                        <div>
+                            <strong>Revisar as matérias</strong>
+                            <span>Melhorar o aprendizado</span>
+                        </div>
+                        <span>💜</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer class="footer">
+                <p>Agenda Escolar © 2026 | Organize hoje, conquiste amanhã! 💜</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+</html>
